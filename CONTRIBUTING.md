@@ -28,8 +28,9 @@ newest release it adds becomes the current supported release; pass
 `--keep-current` to add releases as historical instead. Set `GITHUB_TOKEN` to
 avoid anonymous API rate limits.
 
-The `Sync upstream releases` workflow runs the script weekly and on manual
-dispatch, then opens an issue and a pull request for review. It never merges.
+The `Sync upstream releases` workflow runs the script weekly, on Saturday at
+06:17 JST (Friday 21:17 UTC), and on manual dispatch, then opens an issue and
+a pull request for review. It never merges.
 The generated text between the `catalog-status` markers in `README.md` and
 `docs/compatibility.md` is rewritten by the script; do not edit it by hand.
 

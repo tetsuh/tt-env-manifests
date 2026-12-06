@@ -2,7 +2,8 @@ name: Sync upstream releases
 
 on:
   schedule:
-    - cron: "17 6 * * 1"
+    # Saturday 06:17 JST (cron runs in UTC).
+    - cron: "17 21 * * 5"
   workflow_dispatch:
 
 permissions:
