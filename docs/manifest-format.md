@@ -86,10 +86,17 @@ Every OS manifest must define these scalar fields:
 - `PKG_MANAGER`, whose value is `apt` or `dnf`;
 - `USE_SYSTEM_PACKAGES`, whose value is `true` or `false`;
 - `VIRT_PKG_CMAKE`, `VIRT_PKG_NINJA`, `VIRT_PKG_ZLIB`, `VIRT_PKG_KMD`,
-  `VIRT_PKG_SMI`, `VIRT_PKG_FLASH`, `VIRT_PKG_TOPOLOGY`, and
-  `VIRT_PKG_METALIUM`. Every virtual mapping must be non-empty. `tt-env-go`
-  resolves these names in stack-policy order before installing system packages;
-  the concrete values are package-manager package names.
+  `VIRT_PKG_TOPOLOGY`, and `VIRT_PKG_METALIUM`. Every virtual mapping must be
+  non-empty. `tt-env-go` resolves these names in stack-policy order before
+  installing system packages; the concrete values are package-manager package
+  names.
+
+`VIRT_PKG_SMI` and `VIRT_PKG_FLASH` are optional and, when present, must be
+non-empty. `tt-env-go` installs `tt-smi` and `tt-flash` from PyPI into the
+release virtualenv
+([tetsuh/tt-env-go#95](https://github.com/tetsuh/tt-env-go/issues/95)) and no
+longer reads them; `tt-env-go` v0.1.1 and earlier still do, so the committed
+Ubuntu manifests keep them for now.
 
 It must also define the arrays `REQUIRED_REPOS` and `WORKAROUNDS`. Each
 `REQUIRED_REPOS` entry is a non-empty absolute HTTPS URL validated with the
