@@ -199,10 +199,11 @@ the upstream API and are excluded from this stable catalog.
 - **Validation:** Catalog/schema validated. No installation or hardware
   validation was performed; the package-pin limitation above applies.
 
-For `v0.73.1` through `v0.75.0`, the exact tagged source's `INSTALLING.md`
+For `v0.73.1` through `v0.83.0`, the exact tagged source's `INSTALLING.md`
 pins KMD `2.8.0`, firmware `19.8.1`, and TT-SMI `v5.0.0`. GitHub's official
 release and package APIs were queried on 2026-08-14 to verify stable release
-status, archive checksums, image tags, and image digests.
+status, archive checksums, image tags, and image digests. For `v0.76.0` through `v0.83.0`
+the same APIs were queried on 2026-12-06.
 
 ### tt-metal v0.73.1 (`releases/0.73.1.json`)
 
@@ -257,13 +258,167 @@ status, archive checksums, image tags, and image digests.
   at `sha256:5215587b1e3887f22f7dcd890c3ff4e23a58cd8e0beeb7569528b8ac2ccae621`
   and the [Ubuntu 22.04 models image](https://github.com/orgs/tenstorrent/packages/container/tt-metal%2Ftt-metalium-ubuntu-22.04-release-models-amd64/1083198580)
   at `sha256:8aadbbaabcc3e293cb656d9fd1ecf6c755738055decc391380f9784276ccec67`.
-- **Status and validation:** Initial catalog current supported release.
+- **Status and validation:** Initial catalog current supported release (now historical).
   Catalog/schema validated. No installation or hardware validation was
   performed; the package-pin limitation above applies.
 
-The initial catalog range is now complete. Entries `v0.67.0` through `v0.74.0`
-are historical, and `v0.75.0` is the initial catalog's designated current
-supported release. The upstream `releases/latest` endpoint identified stable
-`v0.76.0` on 2026-08-14; it is outside the approved initial range and is not a
-catalog entry. A separate catalog update is required before changing the
-supported-release designation.
+### tt-metal v0.76.0 (`releases/0.76.0.json`)
+
+- **Upstream release:** [GitHub Release](https://github.com/tenstorrent/tt-metal/releases/tag/v0.76.0),
+  published 2026-08-11. The official
+  [release API](https://api.github.com/repos/tenstorrent/tt-metal/releases/tags/v0.76.0)
+  reports `tt-metalium.tar.gz` SHA-256
+  `5922c5083aebfe229e8c2aea9df0f4a7f74d24f6f4b477da57bb12d8659baf0e`.
+- **Compatibility provenance:** The exact release commit's
+  [`INSTALLING.md`](https://github.com/tenstorrent/tt-metal/blob/e99f0cf7cfaea277ecc9ef1a3f010225fdb073f3/INSTALLING.md#option-1-tt-installer-script-recommended)
+  supplies the recorded KMD, firmware, and TT-SMI installer versions.
+- **Container provenance:** Official GHCR versions pin tag `v0.76.0` for the
+  [Ubuntu 24.04 runtime](https://github.com/orgs/tenstorrent/packages/container/tt-metal%2Ftt-metalium-ubuntu-24.04-release-amd64/1119337358)
+  at `sha256:1fb27ac763aaf6715abf4dad17629d9e65b9499ed350992bef59030faeb63196`
+  and the [Ubuntu 22.04 models image](https://github.com/orgs/tenstorrent/packages/container/tt-metal%2Ftt-metalium-ubuntu-22.04-release-models-amd64/1119362500)
+  at `sha256:dfd7133bc60a475a5412dd3985a49d4b32c6bf86d60ce72079c4c0d6e8ff6fec`.
+- **Status and validation:** Historical.
+  Catalog/schema validated. No installation or hardware validation was
+  performed; the package-pin limitation above applies.
+
+### tt-metal v0.77.0 (`releases/0.77.0.json`)
+
+- **Upstream release:** [GitHub Release](https://github.com/tenstorrent/tt-metal/releases/tag/v0.77.0),
+  published 2026-08-18. The official
+  [release API](https://api.github.com/repos/tenstorrent/tt-metal/releases/tags/v0.77.0)
+  reports `tt-metalium.tar.gz` SHA-256
+  `ea2464295d0dc39a28012c75375de9c62dfe16a286e7f41fdff4e2847399674c`.
+- **Compatibility provenance:** The exact release commit's
+  [`INSTALLING.md`](https://github.com/tenstorrent/tt-metal/blob/9f9cd4fd590f4b606bd0981a4fe0b6403eb38ec9/INSTALLING.md#option-1-tt-installer-script-recommended)
+  supplies the recorded KMD, firmware, and TT-SMI installer versions.
+- **Container provenance:** Official GHCR versions pin tag `v0.77.0` for the
+  [Ubuntu 24.04 runtime](https://github.com/orgs/tenstorrent/packages/container/tt-metal%2Ftt-metalium-ubuntu-24.04-release-amd64/1146437071)
+  at `sha256:248f4c1de7f8e88a7c8d936348c3c0bb1792115e71a8f32c9c54252baa4f83a3`
+  and the [Ubuntu 22.04 models image](https://github.com/orgs/tenstorrent/packages/container/tt-metal%2Ftt-metalium-ubuntu-22.04-release-models-amd64/1146517367)
+  at `sha256:523f8dba28412a27df5a7029acce454c961b0dfd6ab2702b4e68735b67835002`.
+- **Status and validation:** Historical.
+  Catalog/schema validated. No installation or hardware validation was
+  performed; the package-pin limitation above applies.
+
+### tt-metal v0.78.0 (`releases/0.78.0.json`)
+
+- **Upstream release:** [GitHub Release](https://github.com/tenstorrent/tt-metal/releases/tag/v0.78.0),
+  published 2026-09-05. The official
+  [release API](https://api.github.com/repos/tenstorrent/tt-metal/releases/tags/v0.78.0)
+  reports `tt-metalium.tar.gz` SHA-256
+  `ae2468d3a80bc78aebc7bceecc5595a438f4409d81b666fe169cc070223ff97e`.
+- **Compatibility provenance:** The exact release commit's
+  [`INSTALLING.md`](https://github.com/tenstorrent/tt-metal/blob/a3a9fb4229a045ad9361b4e39ad854b491346ea9/INSTALLING.md#option-1-tt-installer-script-recommended)
+  supplies the recorded KMD, firmware, and TT-SMI installer versions.
+- **Container provenance:** Official GHCR versions pin tag `v0.78.0` for the
+  [Ubuntu 24.04 runtime](https://github.com/orgs/tenstorrent/packages/container/tt-metal%2Ftt-metalium-ubuntu-24.04-release-amd64/1212120990)
+  at `sha256:e025f350eb31dfc7e1441067f37c681c74eed3f505324ac00b4228b04bc59d1b`
+  and the [Ubuntu 22.04 models image](https://github.com/orgs/tenstorrent/packages/container/tt-metal%2Ftt-metalium-ubuntu-22.04-release-models-amd64/1212380133)
+  at `sha256:9c18b185b663f5cf1a2208e3d7291898520d11f1b1a6dc216e7f059d7378af12`.
+- **Status and validation:** Historical.
+  Catalog/schema validated. No installation or hardware validation was
+  performed; the package-pin limitation above applies.
+
+### tt-metal v0.79.0 (`releases/0.79.0.json`)
+
+- **Upstream release:** [GitHub Release](https://github.com/tenstorrent/tt-metal/releases/tag/v0.79.0),
+  published 2026-09-18. The official
+  [release API](https://api.github.com/repos/tenstorrent/tt-metal/releases/tags/v0.79.0)
+  reports `tt-metalium.tar.gz` SHA-256
+  `c53c9f82334ab7ede53191b3555b3e08cd1ceb1a5078a2befcf6f431ac1634bd`.
+- **Compatibility provenance:** The exact release commit's
+  [`INSTALLING.md`](https://github.com/tenstorrent/tt-metal/blob/de546d3b146758714d900f11b218c8f9c805f410/INSTALLING.md#option-1-tt-installer-script-recommended)
+  supplies the recorded KMD, firmware, and TT-SMI installer versions.
+- **Container provenance:** Official GHCR versions pin tag `v0.79.0` for the
+  [Ubuntu 24.04 runtime](https://github.com/orgs/tenstorrent/packages/container/tt-metal%2Ftt-metalium-ubuntu-24.04-release-amd64/1263506489)
+  at `sha256:62191d6097077a0d5625143494eb8c0e75f2721cdc9bf03045a5308efcb1b38d`
+  and the [Ubuntu 22.04 models image](https://github.com/orgs/tenstorrent/packages/container/tt-metal%2Ftt-metalium-ubuntu-22.04-release-models-amd64/1263541089)
+  at `sha256:a46adce236f97b2fee2d00db20f29522e1c8a8c4375b17214def57838c1bfc36`.
+- **Status and validation:** Historical.
+  Catalog/schema validated. No installation or hardware validation was
+  performed; the package-pin limitation above applies.
+
+### tt-metal v0.80.0 (`releases/0.80.0.json`)
+
+- **Upstream release:** [GitHub Release](https://github.com/tenstorrent/tt-metal/releases/tag/v0.80.0),
+  published 2026-10-14. The official
+  [release API](https://api.github.com/repos/tenstorrent/tt-metal/releases/tags/v0.80.0)
+  reports `tt-metalium.tar.gz` SHA-256
+  `b5c5ff495121d045d7af57f38d1077ecf7d0cafb6a443bda1a797590a50f7abb`.
+- **Compatibility provenance:** The exact release commit's
+  [`INSTALLING.md`](https://github.com/tenstorrent/tt-metal/blob/978f93b56e36b68318d11ecf7b101085a81d718e/INSTALLING.md#option-1-tt-installer-script-recommended)
+  supplies the recorded KMD, firmware, and TT-SMI installer versions.
+- **Container provenance:** Official GHCR versions pin tag `v0.80.0` for the
+  [Ubuntu 24.04 runtime](https://github.com/orgs/tenstorrent/packages/container/tt-metal%2Ftt-metalium-ubuntu-24.04-release-amd64/1384599259)
+  at `sha256:03b6b0904f736ceb7d205748631881977434add46dc0694c9f0fb15bceb4328d`
+  and the [Ubuntu 22.04 models image](https://github.com/orgs/tenstorrent/packages/container/tt-metal%2Ftt-metalium-ubuntu-22.04-release-models-amd64/1384674393)
+  at `sha256:b06087983cadc0d10a7007b63e50f4c1b7a4508fca9963b451af90b7f012c7ad`.
+- **Status and validation:** Historical.
+  Catalog/schema validated. No installation or hardware validation was
+  performed; the package-pin limitation above applies.
+
+### tt-metal v0.81.1 (`releases/0.81.1.json`)
+
+- **Upstream release:** [GitHub Release](https://github.com/tenstorrent/tt-metal/releases/tag/v0.81.1),
+  published 2026-10-23. The official
+  [release API](https://api.github.com/repos/tenstorrent/tt-metal/releases/tags/v0.81.1)
+  reports `tt-metalium.tar.gz` SHA-256
+  `ac8f78416fd2182664647352e777f8764a74f96be3517b67753f3a9e8af83951`.
+- **Compatibility provenance:** The exact release commit's
+  [`INSTALLING.md`](https://github.com/tenstorrent/tt-metal/blob/d80d9482a418cf04ddcbeecf6adb67010d3091e6/INSTALLING.md#option-1-tt-installer-script-recommended)
+  supplies the recorded KMD, firmware, and TT-SMI installer versions.
+- **Container provenance:** Official GHCR versions pin tag `v0.81.1` for the
+  [Ubuntu 24.04 runtime](https://github.com/orgs/tenstorrent/packages/container/tt-metal%2Ftt-metalium-ubuntu-24.04-release-amd64/1433764493)
+  at `sha256:cb3424f61410438d2a923c1360baeabb2e3b9c78061b6bad668cc49abeccdd3f`
+  and the [Ubuntu 22.04 models image](https://github.com/orgs/tenstorrent/packages/container/tt-metal%2Ftt-metalium-ubuntu-22.04-release-models-amd64/1433759307)
+  at `sha256:78279cbba532454c86aa688ebd7ec0dad463cbc256add296589fde8938ea6550`.
+- **Status and validation:** Historical.
+  Catalog/schema validated. No installation or hardware validation was
+  performed; the package-pin limitation above applies.
+
+### tt-metal v0.82.0 (`releases/0.82.0.json`)
+
+- **Upstream release:** [GitHub Release](https://github.com/tenstorrent/tt-metal/releases/tag/v0.82.0),
+  published 2026-11-17. The official
+  [release API](https://api.github.com/repos/tenstorrent/tt-metal/releases/tags/v0.82.0)
+  reports `tt-metalium.tar.gz` SHA-256
+  `dc91bf9378a7f4357506a731a6f2eab91858eeed78d82c23229a74a394525909`.
+- **Compatibility provenance:** The exact release commit's
+  [`INSTALLING.md`](https://github.com/tenstorrent/tt-metal/blob/bfc3f70fd49af2cbdc7d8263ad288daaf6eed049/INSTALLING.md#option-1-tt-installer-script-recommended)
+  supplies the recorded KMD, firmware, and TT-SMI installer versions.
+- **Container provenance:** Official GHCR versions pin tag `v0.82.0` for the
+  [Ubuntu 24.04 runtime](https://github.com/orgs/tenstorrent/packages/container/tt-metal%2Ftt-metalium-ubuntu-24.04-release-amd64/1577866082)
+  at `sha256:a1cbabc51f630154653bf5f87527e061954053bd9e9ab144dbf7dcf0f8553541`
+  and the [Ubuntu 22.04 models image](https://github.com/orgs/tenstorrent/packages/container/tt-metal%2Ftt-metalium-ubuntu-22.04-release-models-amd64/1577938837)
+  at `sha256:7fd87fbbec689b9546039f3e060f42fe0cf798d0c71a186bd4362edd508dc818`.
+- **Status and validation:** Historical.
+  Catalog/schema validated. No installation or hardware validation was
+  performed; the package-pin limitation above applies.
+
+### tt-metal v0.83.0 (`releases/0.83.0.json`)
+
+- **Upstream release:** [GitHub Release](https://github.com/tenstorrent/tt-metal/releases/tag/v0.83.0),
+  published 2026-11-25. The official
+  [release API](https://api.github.com/repos/tenstorrent/tt-metal/releases/tags/v0.83.0)
+  reports `tt-metalium.tar.gz` SHA-256
+  `b7c1e7fed075621155e73859fe35955b6705de6e9055a38d1ce2f8a422bc7c47`.
+- **Compatibility provenance:** The exact release commit's
+  [`INSTALLING.md`](https://github.com/tenstorrent/tt-metal/blob/87f9a228a061449fd6aa1614bbd1f9206c56962c/INSTALLING.md#option-1-tt-installer-script-recommended)
+  supplies the recorded KMD, firmware, and TT-SMI installer versions.
+- **Container provenance:** Official GHCR versions pin tag `v0.83.0` for the
+  [Ubuntu 24.04 runtime](https://github.com/orgs/tenstorrent/packages/container/tt-metal%2Ftt-metalium-ubuntu-24.04-release-amd64/1636990215)
+  at `sha256:d00281197aaf0ef07145e83dbc8e22dd55f3bf42e386a7749a2d365ff63f5f84`
+  and the [Ubuntu 22.04 models image](https://github.com/orgs/tenstorrent/packages/container/tt-metal%2Ftt-metalium-ubuntu-22.04-release-models-amd64/1636945955)
+  at `sha256:503558f665e4c0f84cd4e12587b3cb8f07ccc64102b300374b26e7d65a85af37`.
+- **Status and validation:** Current catalog supported release (upstream latest at publication).
+  Catalog/schema validated. No installation or hardware validation was
+  performed; the package-pin limitation above applies.
+
+The initial catalog range (`v0.67.0` through `v0.75.0`) was extended on
+2026-12-06 with stable `v0.76.0` through `v0.83.0`; upstream `v0.83.0` was the
+`releases/latest` stable release on that date. Entries `v0.67.0` through
+`v0.82.0` are historical, and `v0.83.0` is the designated current supported
+release. `v0.75.0` was the initial catalog's current supported release.
+Upstream prereleases (for example `v0.85.0-dev20261205`) are not catalog
+entries. A separate catalog update is required before changing the
+supported-release designation again.
