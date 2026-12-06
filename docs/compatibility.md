@@ -414,11 +414,10 @@ the same APIs were queried on 2026-12-06.
   Catalog/schema validated. No installation or hardware validation was
   performed; the package-pin limitation above applies.
 
-The initial catalog range (`v0.67.0` through `v0.75.0`) was extended on
-2026-12-06 with stable `v0.76.0` through `v0.83.0`; upstream `v0.83.0` was the
-`releases/latest` stable release on that date. Entries `v0.67.0` through
-`v0.82.0` are historical, and `v0.83.0` is the designated current supported
-release. `v0.75.0` was the initial catalog's current supported release.
-Upstream prereleases (for example `v0.85.0-dev20261205`) are not catalog
-entries. A separate catalog update is required before changing the
-supported-release designation again.
+<!-- catalog-status:begin -->
+The catalog covers stable `v0.67.0` through `v0.83.0`. `v0.83.0` is the
+designated current supported release and the other entries are historical;
+`v0.75.0` was the initial catalog's current supported release. Upstream
+prereleases are not catalog entries. Changing the supported-release designation
+requires a catalog update.
+<!-- catalog-status:end -->
