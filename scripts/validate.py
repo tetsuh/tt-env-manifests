@@ -58,10 +58,14 @@ REQUIRED_OS_SCALARS = {
     "VIRT_PKG_NINJA",
     "VIRT_PKG_ZLIB",
     "VIRT_PKG_KMD",
-    "VIRT_PKG_SMI",
-    "VIRT_PKG_FLASH",
     "VIRT_PKG_TOPOLOGY",
     "VIRT_PKG_METALIUM",
+}
+# tt-env-go installs tt-smi and tt-flash from PyPI (tetsuh/tt-env-go#95), so
+# these mappings are optional; tt-env-go v0.1.1 and earlier still read them.
+OPTIONAL_OS_SCALARS = {
+    "VIRT_PKG_SMI",
+    "VIRT_PKG_FLASH",
 }
 REQUIRED_OS_ARRAYS = {"REQUIRED_REPOS", "WORKAROUNDS"}
 
@@ -291,6 +295,8 @@ def validate_os_manifest_content(path: Path, content_bytes: bytes) -> tuple[dict
     require(scalars["PKG_MANAGER"] in {"apt", "dnf"}, "PKG_MANAGER must be apt or dnf")
     require(scalars["USE_SYSTEM_PACKAGES"] in {"true", "false"}, "USE_SYSTEM_PACKAGES must be true or false")
     for key in sorted(REQUIRED_OS_SCALARS - {"PKG_MANAGER", "USE_SYSTEM_PACKAGES"}):
+        require_string(scalars[key], key)
+    for key in sorted(OPTIONAL_OS_SCALARS & set(scalars)):
         require_string(scalars[key], key)
     repositories = arrays["REQUIRED_REPOS"]
     require(len(repositories) == len(set(repositories)), "REQUIRED_REPOS must not contain duplicate entries")

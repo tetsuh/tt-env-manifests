@@ -246,6 +246,23 @@ WORKAROUNDS=()
         errors = validate.validate_catalog(self.root)
         self.assertTrue(any("VIRT_PKG_KMD" in error for error in errors))
 
+    def test_os_manifest_allows_missing_smi_and_flash_mappings(self):
+        value = (
+            self.valid_os_manifest()
+            .replace('VIRT_PKG_SMI="tt-smi"\n', "")
+            .replace('VIRT_PKG_FLASH="tt-flash"\n', "")
+        )
+        self.assertNotIn("VIRT_PKG_SMI", value)
+        self.assertNotIn("VIRT_PKG_FLASH", value)
+        self.write_os_manifest(value)
+        self.assertEqual(validate.validate_catalog(self.root, allow_empty=True), [])
+
+    def test_os_manifest_rejects_empty_optional_virtual_mapping(self):
+        value = self.valid_os_manifest().replace('VIRT_PKG_FLASH="tt-flash"', 'VIRT_PKG_FLASH=""')
+        self.write_os_manifest(value)
+        errors = validate.validate_catalog(self.root)
+        self.assertTrue(any("VIRT_PKG_FLASH must be a non-empty string" in error for error in errors))
+
     def test_os_manifest_rejects_empty_virtual_mapping(self):
         value = self.valid_os_manifest().replace('VIRT_PKG_KMD="tenstorrent-dkms"', 'VIRT_PKG_KMD=""')
         self.write_os_manifest(value)
