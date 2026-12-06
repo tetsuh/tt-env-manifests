@@ -279,6 +279,9 @@ WORKAROUNDS=()
         self.assertEqual(validate.validate_catalog(self.root, allow_empty=True), [])
 
     def test_committed_release_manifests_have_verified_pins(self):
+        # Pins verified by hand when these releases were published. Releases
+        # added later by scripts/sync_upstream.py are covered by
+        # test_committed_releases_match_recorded_provenance instead.
         expected = {
             "0.67.0": {
                 "runtime": "39f92aa795c28b1836947300d6556c7e3a7ccdba12e9aa60b3ad3be05df2e5c8",
@@ -354,7 +357,8 @@ WORKAROUNDS=()
             },
         }
         root = Path(__file__).parents[1]
-        self.assertEqual({path.stem for path in (root / "releases").glob("*.json")}, set(expected))
+        committed = {path.stem for path in (root / "releases").glob("*.json")}
+        self.assertLessEqual(set(expected), committed)
         for release, digests in expected.items():
             with self.subTest(release=release):
                 path = root / "releases" / f"{release}.json"
@@ -375,10 +379,10 @@ WORKAROUNDS=()
                 )
                 if release == "0.75.0":
                     expected_description = "Initial catalog-supported Tenstorrent tt-metal v0.75.0 stack release."
-                elif release == "0.83.0":
-                    expected_description = "Current catalog-supported Tenstorrent tt-metal v0.83.0 stack release."
                 else:
-                    expected_description = f"Historical Tenstorrent tt-metal v{release} stack release."
+                    # Which release is current moves with catalog updates.
+                    kind = "Current catalog-supported" if value["description"].startswith("Current") else "Historical"
+                    expected_description = f"{kind} Tenstorrent tt-metal v{release} stack release."
                 self.assertEqual(value["description"], expected_description)
                 containers = value["container_components"]
                 self.assertEqual(containers["tt-metalium"], {"ref": "tt-metalium-ubuntu24"})
@@ -396,6 +400,31 @@ WORKAROUNDS=()
                         "image_tag": "sha256:" + digests["models"],
                     },
                 )
+
+    def test_committed_releases_match_recorded_provenance(self):
+        root = Path(__file__).parents[1]
+        sections = (root / "docs" / "compatibility.md").read_text(encoding="utf-8").split("\n### tt-metal v")
+        provenance = {section.split(" ", 1)[0]: section for section in sections[1:]}
+        paths = sorted((root / "releases").glob("*.json"))
+        self.assertEqual({path.stem for path in paths}, set(provenance))
+        current = []
+        for path in paths:
+            release = path.stem
+            with self.subTest(release=release):
+                value = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual(set(value["components"]), {"tt-metal", "tt-kmd", "firmware", "tt-smi"})
+                containers = value["container_components"]
+                self.assertEqual(set(containers), {"tt-metalium", "tt-metalium-ubuntu24", "tt-metalium-models"})
+                self.assertEqual(containers["tt-metalium"], {"ref": "tt-metalium-ubuntu24"})
+                for name, image in (
+                    ("tt-metalium-ubuntu24", "tt-metalium-ubuntu-24.04-release-amd64"),
+                    ("tt-metalium-models", "tt-metalium-ubuntu-22.04-release-models-amd64"),
+                ):
+                    self.assertEqual(containers[name]["image_url"], "ghcr.io/tenstorrent/tt-metal/" + image)
+                    self.assertIn(f"`{containers[name]['image_tag']}`", provenance[release])
+                if value["description"].startswith("Current catalog-supported"):
+                    current.append(release)
+        self.assertEqual(len(current), 1, current)
 
     def test_prerelease_only_versions_are_not_catalog_entries(self):
         root = Path(__file__).parents[1]
