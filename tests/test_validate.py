@@ -320,6 +320,38 @@ WORKAROUNDS=()
                 "runtime": "5215587b1e3887f22f7dcd890c3ff4e23a58cd8e0beeb7569528b8ac2ccae621",
                 "models": "8aadbbaabcc3e293cb656d9fd1ecf6c755738055decc391380f9784276ccec67",
             },
+            "0.76.0": {
+                "runtime": "1fb27ac763aaf6715abf4dad17629d9e65b9499ed350992bef59030faeb63196",
+                "models": "dfd7133bc60a475a5412dd3985a49d4b32c6bf86d60ce72079c4c0d6e8ff6fec",
+            },
+            "0.77.0": {
+                "runtime": "248f4c1de7f8e88a7c8d936348c3c0bb1792115e71a8f32c9c54252baa4f83a3",
+                "models": "523f8dba28412a27df5a7029acce454c961b0dfd6ab2702b4e68735b67835002",
+            },
+            "0.78.0": {
+                "runtime": "e025f350eb31dfc7e1441067f37c681c74eed3f505324ac00b4228b04bc59d1b",
+                "models": "9c18b185b663f5cf1a2208e3d7291898520d11f1b1a6dc216e7f059d7378af12",
+            },
+            "0.79.0": {
+                "runtime": "62191d6097077a0d5625143494eb8c0e75f2721cdc9bf03045a5308efcb1b38d",
+                "models": "a46adce236f97b2fee2d00db20f29522e1c8a8c4375b17214def57838c1bfc36",
+            },
+            "0.80.0": {
+                "runtime": "03b6b0904f736ceb7d205748631881977434add46dc0694c9f0fb15bceb4328d",
+                "models": "b06087983cadc0d10a7007b63e50f4c1b7a4508fca9963b451af90b7f012c7ad",
+            },
+            "0.81.1": {
+                "runtime": "cb3424f61410438d2a923c1360baeabb2e3b9c78061b6bad668cc49abeccdd3f",
+                "models": "78279cbba532454c86aa688ebd7ec0dad463cbc256add296589fde8938ea6550",
+            },
+            "0.82.0": {
+                "runtime": "a1cbabc51f630154653bf5f87527e061954053bd9e9ab144dbf7dcf0f8553541",
+                "models": "7fd87fbbec689b9546039f3e060f42fe0cf798d0c71a186bd4362edd508dc818",
+            },
+            "0.83.0": {
+                "runtime": "d00281197aaf0ef07145e83dbc8e22dd55f3bf42e386a7749a2d365ff63f5f84",
+                "models": "503558f665e4c0f84cd4e12587b3cb8f07ccc64102b300374b26e7d65a85af37",
+            },
         }
         root = Path(__file__).parents[1]
         self.assertEqual({path.stem for path in (root / "releases").glob("*.json")}, set(expected))
@@ -328,7 +360,7 @@ WORKAROUNDS=()
                 path = root / "releases" / f"{release}.json"
                 value = json.loads(path.read_text(encoding="utf-8"))
                 self.assertEqual(value["release"], release)
-                if release in {"0.73.1", "0.74.0", "0.75.0"}:
+                if release == "0.73.1" or tuple(map(int, release.split("."))) >= (0, 74, 0):
                     kmd, firmware, smi = "2.8.0", "19.8.1", "5.0.0"
                 else:
                     kmd, firmware, smi = "2.5.0", "19.2.0", "3.0.38"
@@ -343,6 +375,8 @@ WORKAROUNDS=()
                 )
                 if release == "0.75.0":
                     expected_description = "Initial catalog-supported Tenstorrent tt-metal v0.75.0 stack release."
+                elif release == "0.83.0":
+                    expected_description = "Current catalog-supported Tenstorrent tt-metal v0.83.0 stack release."
                 else:
                     expected_description = f"Historical Tenstorrent tt-metal v{release} stack release."
                 self.assertEqual(value["description"], expected_description)

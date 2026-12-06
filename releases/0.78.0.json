@@ -1,0 +1,26 @@
+{
+  "release": "0.78.0",
+  "description": "Historical Tenstorrent tt-metal v0.78.0 stack release.",
+  "components": {
+    "tt-metal": "v0.78.0",
+    "tt-kmd": "2.8.0",
+    "firmware": "19.8.1",
+    "tt-smi": "5.0.0"
+  },
+  "system_packages": {},
+  "python_packages": {},
+  "git_components": {},
+  "container_components": {
+    "tt-metalium-ubuntu24": {
+      "image_url": "ghcr.io/tenstorrent/tt-metal/tt-metalium-ubuntu-24.04-release-amd64",
+      "image_tag": "sha256:e025f350eb31dfc7e1441067f37c681c74eed3f505324ac00b4228b04bc59d1b"
+    },
+    "tt-metalium": {
+      "ref": "tt-metalium-ubuntu24"
+    },
+    "tt-metalium-models": {
+      "image_url": "ghcr.io/tenstorrent/tt-metal/tt-metalium-ubuntu-22.04-release-models-amd64",
+      "image_tag": "sha256:9c18b185b663f5cf1a2208e3d7291898520d11f1b1a6dc216e7f059d7378af12"
+    }
+  }
+}
