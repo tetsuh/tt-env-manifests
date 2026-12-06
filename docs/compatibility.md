@@ -68,12 +68,19 @@ image digests.
 
 These historical entries intentionally leave `system_packages` and
 `python_packages` empty because the cited upstream sources do not establish the
-complete package pins required by tt-env-go. Consequently, tt-env-go's normal
-pinned Ubuntu `USE_SYSTEM_PACKAGES=true` installation plan currently rejects
+complete package pins required by tt-env-go v0.1.1. Consequently, tt-env-go
+v0.1.1's pinned Ubuntu `USE_SYSTEM_PACKAGES=true` installation plan rejects
 these entries before installation; their catalog and immutable container
-metadata remain available. This is a known consumer limitation, not merely
-missing install or hardware test evidence. Package pins must not be inferred
-from component compatibility versions.
+metadata remain available. Package pins must not be inferred from component
+compatibility versions.
+
+tt-env-go after v0.1.1 (unreleased `main`) resolves unpinned system and Python
+packages to the candidates available at install time and records the resolved
+versions in an install-time lock at `versions/<release>/manifest.json`
+([tetsuh/tt-env-go#96](https://github.com/tetsuh/tt-env-go/pull/96),
+[tetsuh/tt-env-go#98](https://github.com/tetsuh/tt-env-go/pull/98)). With that
+consumer, entries with empty package objects install; the lock, not this
+catalog, records what was installed.
 
 ### tt-metal v0.67.0 (`releases/0.67.0.json`)
 
@@ -411,8 +418,13 @@ the same APIs were queried on 2026-12-06.
   and the [Ubuntu 22.04 models image](https://github.com/orgs/tenstorrent/packages/container/tt-metal%2Ftt-metalium-ubuntu-22.04-release-models-amd64/1636945955)
   at `sha256:503558f665e4c0f84cd4e12587b3cb8f07ccc64102b300374b26e7d65a85af37`.
 - **Status and validation:** Current catalog supported release (upstream latest at publication).
-  Catalog/schema validated. No installation or hardware validation was
-  performed; the package-pin limitation above applies.
+  Catalog/schema validated. Install validated on 2026-12-06 on Linux Mint 22.1
+  (Ubuntu 24.04 `noble` base), x86_64, with tt-env-go `main` at `886c7fc`
+  (`tt-env install 0.83.0 --upgrade --force`). Its lock recorded KMD
+  (`tenstorrent-dkms`) `2.12.0`, `tt-topology` `1.2.20`, `tt-smi` `6.8.1`,
+  `tt-flash` `4.2.0`, and `tt-umd` `0.9.17`. These are the versions available
+  at install time, not upstream `INSTALLING.md` pins, and are not recorded as
+  catalog pins. No hardware validation was performed.
 
 <!-- catalog-status:begin -->
 The catalog covers stable `v0.67.0` through `v0.83.0`. `v0.83.0` is the
