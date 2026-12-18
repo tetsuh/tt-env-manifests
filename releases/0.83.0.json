@@ -1,6 +1,6 @@
 {
   "release": "0.83.0",
-  "description": "Current catalog-supported Tenstorrent tt-metal v0.83.0 stack release.",
+  "description": "Historical Tenstorrent tt-metal v0.83.0 stack release.",
   "components": {
     "tt-metal": "v0.83.0",
     "tt-kmd": "2.8.0",

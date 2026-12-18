@@ -417,7 +417,7 @@ the same APIs were queried on 2026-12-06.
   at `sha256:d00281197aaf0ef07145e83dbc8e22dd55f3bf42e386a7749a2d365ff63f5f84`
   and the [Ubuntu 22.04 models image](https://github.com/orgs/tenstorrent/packages/container/tt-metal%2Ftt-metalium-ubuntu-22.04-release-models-amd64/1636945955)
   at `sha256:503558f665e4c0f84cd4e12587b3cb8f07ccc64102b300374b26e7d65a85af37`.
-- **Status and validation:** Current catalog supported release (upstream latest at publication).
+- **Status and validation:** Historical.
   Catalog/schema validated. Install validated on 2026-12-06 on Linux Mint 22.1
   (Ubuntu 24.04 `noble` base), x86_64, with tt-env-go `main` at `886c7fc`
   (`tt-env install 0.83.0 --upgrade --force`). Its lock recorded KMD
@@ -426,8 +426,29 @@ the same APIs were queried on 2026-12-06.
   at install time, not upstream `INSTALLING.md` pins, and are not recorded as
   catalog pins. No hardware validation was performed.
 
+### tt-metal v0.84.0 (`releases/0.84.0.json`)
+
+- **Upstream release:** [GitHub Release](https://github.com/tenstorrent/tt-metal/releases/tag/v0.84.0),
+  published 2026-12-09. The official
+  [release API](https://api.github.com/repos/tenstorrent/tt-metal/releases/tags/v0.84.0)
+  reports `tt-metalium.tar.gz` SHA-256
+  `3ebcd466290301c78d575bfc11a8667955a66fa2675538ea999b0f462f2d3afd`.
+- **Compatibility provenance:** The exact release commit's
+  [`INSTALLING.md`](https://github.com/tenstorrent/tt-metal/blob/c40b7c5b1500895aee617f38621179d2c3d513e4/INSTALLING.md#option-1-tt-installer-script-recommended)
+  pins KMD `2.8.0`, firmware `19.8.1`, and TT-SMI
+  `5.0.0` for the installer.
+- **Container provenance:** On 2026-12-18 the official GHCR registry resolved
+  tag `v0.84.0` of the
+  [Ubuntu 24.04 runtime](https://github.com/tenstorrent/tt-metal/pkgs/container/tt-metal%2Ftt-metalium-ubuntu-24.04-release-amd64)
+  to `sha256:46fd415231660ae59a0db182a20a6687abba9dfe94970ed24c8e7e88e484279b`
+  and of the [Ubuntu 22.04 models image](https://github.com/tenstorrent/tt-metal/pkgs/container/tt-metal%2Ftt-metalium-ubuntu-22.04-release-models-amd64)
+  to `sha256:192bda27de29d5ca4fa53392c286c085a8d48092a9901bea932c4b5f47d5fad6`.
+- **Status and validation:** Current catalog supported release (upstream latest at publication).
+  Catalog/schema validated. No installation or hardware validation was
+  performed; the package-pin limitation above applies.
+
 <!-- catalog-status:begin -->
-The catalog covers stable `v0.67.0` through `v0.83.0`. `v0.83.0` is the
+The catalog covers stable `v0.67.0` through `v0.84.0`. `v0.84.0` is the
 designated current supported release and the other entries are historical;
 `v0.75.0` was the initial catalog's current supported release. Upstream
 prereleases are not catalog entries. Changing the supported-release designation
