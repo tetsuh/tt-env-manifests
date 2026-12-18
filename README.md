@@ -12,9 +12,9 @@ Tenstorrent software stack.
 - `docs/compatibility.md` — release provenance and validation status
 
 <!-- catalog-status:begin -->
-The catalog covers stable tt-metal releases from `v0.67.0` through `v0.83.0`.
-Release `v0.83.0` is the designated current supported release; the other
-entries are historical. Upstream releases newer than `v0.83.0` require a
+The catalog covers stable tt-metal releases from `v0.67.0` through `v0.84.0`.
+Release `v0.84.0` is the designated current supported release; the other
+entries are historical. Upstream releases newer than `v0.84.0` require a
 separate catalog update. The leading `v` is omitted from catalog release
 identifiers and filenames.
 <!-- catalog-status:end -->
