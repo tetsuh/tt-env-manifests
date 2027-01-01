@@ -443,12 +443,33 @@ the same APIs were queried on 2026-12-06.
   to `sha256:46fd415231660ae59a0db182a20a6687abba9dfe94970ed24c8e7e88e484279b`
   and of the [Ubuntu 22.04 models image](https://github.com/tenstorrent/tt-metal/pkgs/container/tt-metal%2Ftt-metalium-ubuntu-22.04-release-models-amd64)
   to `sha256:192bda27de29d5ca4fa53392c286c085a8d48092a9901bea932c4b5f47d5fad6`.
+- **Status and validation:** Historical.
+  Catalog/schema validated. No installation or hardware validation was
+  performed; the package-pin limitation above applies.
+
+### tt-metal v0.85.0 (`releases/0.85.0.json`)
+
+- **Upstream release:** [GitHub Release](https://github.com/tenstorrent/tt-metal/releases/tag/v0.85.0),
+  published 2026-12-22. The official
+  [release API](https://api.github.com/repos/tenstorrent/tt-metal/releases/tags/v0.85.0)
+  reports `tt-metalium.tar.gz` SHA-256
+  `e7d022291c33a5a777e7dcf310b393362b44a5a1b270a0c1772dce55e884a936`.
+- **Compatibility provenance:** The exact release commit's
+  [`INSTALLING.md`](https://github.com/tenstorrent/tt-metal/blob/e92523a87503cb99a64c72cadb8f886449848662/INSTALLING.md#option-1-tt-installer-script-recommended)
+  pins KMD `2.8.0`, firmware `19.8.1`, and TT-SMI
+  `5.0.0` for the installer.
+- **Container provenance:** On 2027-01-01 the official GHCR registry resolved
+  tag `v0.85.0` of the
+  [Ubuntu 24.04 runtime](https://github.com/tenstorrent/tt-metal/pkgs/container/tt-metal%2Ftt-metalium-ubuntu-24.04-release-amd64)
+  to `sha256:e54639f406e291d47f8abc120afa4dce1323c64c01fc160cc37df8e516b2b7ba`
+  and of the [Ubuntu 22.04 models image](https://github.com/tenstorrent/tt-metal/pkgs/container/tt-metal%2Ftt-metalium-ubuntu-22.04-release-models-amd64)
+  to `sha256:7eaac5adeb8ce8ec3ebbe738590e7e583d9401cad472e7900ff2dafd6ad4e634`.
 - **Status and validation:** Current catalog supported release (upstream latest at publication).
   Catalog/schema validated. No installation or hardware validation was
   performed; the package-pin limitation above applies.
 
 <!-- catalog-status:begin -->
-The catalog covers stable `v0.67.0` through `v0.84.0`. `v0.84.0` is the
+The catalog covers stable `v0.67.0` through `v0.85.0`. `v0.85.0` is the
 designated current supported release and the other entries are historical;
 `v0.75.0` was the initial catalog's current supported release. Upstream
 prereleases are not catalog entries. Changing the supported-release designation
